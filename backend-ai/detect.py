@@ -91,6 +91,10 @@ for s in np.arange(0, max(duration - 2, 0) + 0.001, STEP):
     results.append((s, score))
     print(f"{s + 1.0:.1f}s | Score: {score:.3f}")
 
+    # stop once the first group above the threshold has ended
+    if score < THRESHOLD and any(sc >= THRESHOLD for _, sc in results):
+        break
+
 # 6. Find the first group above the threshold, then its peak
 i = next((k for k, (_, sc) in enumerate(results) if sc >= THRESHOLD), None)
 result = {"accident": i is not None, "location": location}
